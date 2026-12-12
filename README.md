@@ -2,7 +2,7 @@
 
 Personal portfolio website for **Shivananda Sai**, built with Next.js, TypeScript, Tailwind CSS, and MDX.
 
-Live site: [shiv-2025.vercel.app](https://shiv-2025.vercel.app/)
+Live site: [shivanandasai.xyz](https://shivanandasai.xyz/)
 
 ## Features
 
