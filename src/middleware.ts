@@ -26,6 +26,10 @@ function shouldNegotiate(pathname: string): boolean {
   ) {
     return false
   }
+  // Generated text routes must reach their own handlers, not markdown rewrites.
+  if (pathname === "/robots.txt") {
+    return false
+  }
   // Static files under public/ (favicon, images)
   if (/\.[a-zA-Z0-9]+$/.test(pathname) && !pathname.endsWith(".txt")) {
     return false

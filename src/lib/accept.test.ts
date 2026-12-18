@@ -30,6 +30,13 @@ describe("preferredType", () => {
     )
   })
 
+  it("treats q parameter names as case-insensitive", () => {
+    expect(preferredType("text/markdown;Q=0, text/html")).toBe("text/html")
+    expect(preferredType("text/html;Q=0.2, text/markdown;Q=0.8")).toBe(
+      "text/markdown",
+    )
+  })
+
   it("rejects an explicit q=0 type even when */* is present", () => {
     expect(preferredType("text/html;q=0, */*;q=1")).toBe("text/markdown")
     expect(preferredType("text/html;q=0, text/markdown;q=0")).toBe(null)

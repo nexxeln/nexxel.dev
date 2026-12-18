@@ -2,6 +2,7 @@ import { Redis } from "@upstash/redis"
 import type { VisitorData, VisitorStore } from "./types"
 
 const SESSION_PREFIX = "visited_session:"
+const MIGRATION_KEY = "visited_sessions_migrated"
 
 /**
  * Redis adapter — production store.
@@ -24,19 +25,18 @@ export function createRedisStore(redis: Redis): VisitorStore {
 
     async count() {
       const n = await redis.scard(setKey)
-      if (n > 0) {
+      if ((await redis.scard(MIGRATION_KEY)) > 0) {
         return n
       }
-      // Fallback for pre-migration data that only has visited_session:* keys
+      // One-time backfill for pre-migration data that only has
+      // visited_session:* keys. This must also run when the set is non-empty,
+      // since newer sessions may already have populated it.
       const keys = await redis.keys(`${SESSION_PREFIX}*`)
-      if (keys.length === 0) {
-        return 0
-      }
-      // Backfill the set once (one member at a time keeps typings simple)
       for (const key of keys) {
         await redis.sadd(setKey, key.slice(SESSION_PREFIX.length))
       }
-      return keys.length
+      await redis.sadd(MIGRATION_KEY, "1")
+      return await redis.scard(setKey)
     },
 
   }

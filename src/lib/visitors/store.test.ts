@@ -77,4 +77,14 @@ describe("Redis Visitor store migration", () => {
     await expect(store.count()).resolves.toBe(2)
     await expect(store.count()).resolves.toBe(2)
   })
+
+  it("backfills legacy keys when newer sessions already populated the set", async () => {
+    const redis = new FakeRedis()
+    redis.seedLegacy("legacy-a")
+    const store = createRedisStore(redis as unknown as Redis)
+
+    await expect(store.markVisited("session-b", visitor)).resolves.toBe(true)
+    await expect(store.count()).resolves.toBe(2)
+    await expect(store.count()).resolves.toBe(2)
+  })
 })

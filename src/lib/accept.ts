@@ -22,7 +22,8 @@ export function parseAccept(header: string): AcceptEntry[] {
     let q = 1
     for (const param of parts.slice(1)) {
       const [name, value] = param.split("=").map((s) => s.trim())
-      if (name === "q") {
+      // Parameter names are case-insensitive (RFC 9110 §5.6.6).
+      if (name?.toLowerCase() === "q") {
         const parsed = Number(value)
         if (!Number.isNaN(parsed)) q = Math.max(0, Math.min(1, parsed))
       }
