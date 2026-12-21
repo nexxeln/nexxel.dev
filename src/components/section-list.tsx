@@ -6,7 +6,7 @@ export type Item = {
   href: string
   role: string
   period?: string
-  description?: string
+  description: string
 }
 
 type SectionListProps = {
@@ -58,9 +58,7 @@ export function SectionList({
                     <span className="text-gray-600"> · {item.period}</span>
                   )}
                 </p>
-                {item.description && (
-                  <p className="text-gray-300 mt-2 text-pretty">{item.description}</p>
-                )}
+                <p className="text-gray-300 mt-2 text-pretty">{item.description}</p>
               </div>
               <ArrowUpRight className="w-4 h-4 mt-1.5 text-gray-600 group-hover:text-accent transition-colors shrink-0" />
             </div>
