@@ -5,7 +5,7 @@ export const workItems: Item[] = [
     title: "capy",
     role: "member of technical staff",
     period: "nov 2026 - present",
-    description: "working on agent swarms",
+    description: "building agent swarms",
     href: "https://capy.ai",
   },
   {
