@@ -2,6 +2,13 @@ import type { Item } from "@/components/section-list"
 
 export const workItems: Item[] = [
   {
+    title: "capy",
+    role: "member of technical staff",
+    period: "nov 2026 - present",
+    description: "working on coding agents, again",
+    href: "https://capy.ai",
+  },
+  {
     title: "opencode",
     role: "software engineer",
     period: "feb 2026 - oct 2026",
